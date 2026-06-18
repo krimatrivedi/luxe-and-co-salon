@@ -76,6 +76,17 @@ export function Hero() {
           </a>
           <a
             href="#services"
+            onClick={(e) => {
+              e.preventDefault()
+              const element = document.getElementById('services')
+              if (element) {
+                const headerOffset = 80
+                const elementPosition = element.getBoundingClientRect().top
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset
+                window.scrollTo({ top: offsetPosition, behavior: 'smooth' })
+                window.history.pushState({}, '', '#services')
+              }
+            }}
             className="inline-flex w-full items-center justify-center rounded-full border border-cream/40 px-8 py-4 text-sm font-semibold text-cream backdrop-blur-sm transition-all duration-300 hover:border-gold hover:bg-cream/5 hover:text-gold sm:w-auto"
           >
             View Services

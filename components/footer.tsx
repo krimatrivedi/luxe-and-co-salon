@@ -10,7 +10,15 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="grid gap-10 md:grid-cols-3">
           <div>
-            <a href="#home" className="font-serif text-2xl text-cream">
+            <a
+              href="#home"
+              onClick={(e) => {
+                e.preventDefault()
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+                window.history.pushState({}, '', '/')
+              }}
+              className="font-serif text-2xl text-cream"
+            >
               Luxe <span className="text-gold">&</span> Co. Salon
             </a>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream/60">
@@ -26,6 +34,23 @@ export function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      const targetId = link.href.replace('#', '')
+                      if (targetId === 'home') {
+                        window.scrollTo({ top: 0, behavior: 'smooth' })
+                        window.history.pushState({}, '', '/')
+                        return
+                      }
+                      const element = document.getElementById(targetId)
+                      if (element) {
+                        const headerOffset = 80
+                        const elementPosition = element.getBoundingClientRect().top
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset
+                        window.scrollTo({ top: offsetPosition, behavior: 'smooth' })
+                        window.history.pushState({}, '', `#${targetId}`)
+                      }
+                    }}
                     className="text-sm text-cream/60 transition-colors hover:text-gold"
                   >
                     {link.label}

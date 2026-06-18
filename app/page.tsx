@@ -13,7 +13,7 @@ import { FloatingWhatsapp } from '@/components/floating-whatsapp'
 
 export default function Page() {
   return (
-    <main className="overflow-x-hidden">
+    <main>
       <Navbar />
       <Hero />
       <TrustBar />

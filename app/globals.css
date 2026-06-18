@@ -108,6 +108,9 @@
   html {
     @apply font-sans;
   }
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
   h1,
   h2,
   h3,

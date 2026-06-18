@@ -16,6 +16,34 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault()
+    setOpen(false)
+
+    const targetId = href.replace('#', '')
+    if (targetId === 'home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      window.history.pushState({}, '', '/')
+      return
+    }
+
+    const element = document.getElementById(targetId)
+    if (element) {
+      // Small delay to let the mobile menu start closing and avoid layout jitters
+      setTimeout(() => {
+        const headerOffset = 90
+        const elementPosition = element.getBoundingClientRect().top
+        const offsetPosition = elementPosition + window.scrollY - headerOffset
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth',
+        })
+      }, 100)
+      window.history.pushState({}, '', `#${targetId}`)
+    }
+  }
+
   return (
     <motion.header
       initial={{ y: -80, opacity: 0 }}
@@ -30,6 +58,7 @@ export function Navbar() {
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 lg:px-8">
         <a
           href="#home"
+          onClick={(e) => scrollToSection(e, '#home')}
           className="font-serif text-xl tracking-wide text-cream sm:text-2xl"
         >
           Luxe <span className="text-gold">&</span> Co.
@@ -41,6 +70,7 @@ export function Navbar() {
             <li key={link.href}>
               <a
                 href={link.href}
+                onClick={(e) => scrollToSection(e, link.href)}
                 className="group relative text-sm font-medium tracking-wide text-cream/80 transition-colors hover:text-cream"
               >
                 {link.label}
@@ -86,7 +116,7 @@ export function Navbar() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    onClick={() => setOpen(false)}
+                    onClick={(e) => scrollToSection(e, link.href)}
                     className="block rounded-md px-3 py-3 text-base font-medium text-cream/85 transition-colors hover:bg-white/5 hover:text-gold"
                   >
                     {link.label}
